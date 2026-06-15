@@ -1,5 +1,6 @@
 package com.ijse.aadStudentManagement.entity;
 
+import com.ijse.aadStudentManagement.enumeration.BookStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -17,6 +18,8 @@ public class Book {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long bookId;
     private String bookName;
+    @Enumerated(EnumType.STRING)
+    private BookStatus bookStatus;
 
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Records> record;
