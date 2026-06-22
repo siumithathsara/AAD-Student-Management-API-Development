@@ -22,7 +22,7 @@ public class RecordController {
 
     @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public CommonResponse saveRecord(@RequestBody SaveRecordDTO bookDTO) throws Exception{
-        recordService.saveRecord(bookDTO);
+        recordService. saveRecord(bookDTO);
         return new CommonResponse(OPERATION_SUCCESS, SUCCESS_MESSAGE);
     }
 
