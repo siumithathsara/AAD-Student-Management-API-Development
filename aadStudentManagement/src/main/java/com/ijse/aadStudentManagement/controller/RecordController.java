@@ -26,7 +26,7 @@ public class RecordController {
         return new CommonResponse(OPERATION_SUCCESS, SUCCESS_MESSAGE);
     }
 
-    @PutMapping(value = "/{recordId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping( value = "/{recordId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public CommonResponse updateRecord(@PathVariable long recordId) throws Exception {
         recordService.updateRecord(recordId);
         return new CommonResponse(OPERATION_SUCCESS, SUCCESS_MESSAGE);
