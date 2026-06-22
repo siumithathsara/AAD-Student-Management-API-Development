@@ -1,7 +1,6 @@
 package com.ijse.aadStudentManagement.service.impl;
 
-import com.ijse.aadStudentManagement.dto.BookDTO;
-import com.ijse.aadStudentManagement.dto.BorrowBookDTO;
+import com.ijse.aadStudentManagement.dto.SaveRecordDTO;
 import com.ijse.aadStudentManagement.entity.Book;
 import com.ijse.aadStudentManagement.entity.Records;
 import com.ijse.aadStudentManagement.entity.Student;
@@ -15,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,7 +34,7 @@ public class RecordServiceImpl implements RecordService {
 
     @Transactional(propagation = Propagation.REQUIRED, rollbackFor = Exception.class)
     @Override
-    public void borrowBook(BorrowBookDTO bookDTO) throws Exception {
+    public void saveRecord(SaveRecordDTO bookDTO) throws Exception {
         log.info("Execute method Borrow Book");
 
         try {
@@ -65,5 +65,21 @@ public class RecordServiceImpl implements RecordService {
             log.error("Exception caught");
             throw e;
         }
+    }
+
+    @Override
+    public void updateRecord(long recordId) throws Exception {
+       Optional<Records> optionalRecords = recordsRepository.findById(recordId);
+       if(optionalRecords.isEmpty()){
+           throw new Exception("Record not found");
+       }
+       Records records = optionalRecords.get();
+       records.setReturnDate(LocalDate.now());
+
+       recordsRepository.save(records);
+
+       Book book  = records.getBook();
+       book.setBookStatus(BookStatus.AVAILABLE);
+       bookRepository.save(book);
     }
 }

@@ -1,9 +1,9 @@
 package com.ijse.aadStudentManagement.service;
 
-import com.ijse.aadStudentManagement.dto.BookDTO;
-import com.ijse.aadStudentManagement.dto.BorrowBookDTO;
+import com.ijse.aadStudentManagement.dto.SaveRecordDTO;
 
 public interface RecordService {
 
-    void borrowBook(BorrowBookDTO bookDTO) throws Exception;
+    void saveRecord(SaveRecordDTO bookDTO) throws Exception;
+    void  updateRecord(long recordId) throws Exception;
 }
