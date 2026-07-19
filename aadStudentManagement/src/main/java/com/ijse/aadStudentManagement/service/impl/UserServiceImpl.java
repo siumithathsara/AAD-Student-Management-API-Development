@@ -7,6 +7,8 @@ import com.ijse.aadStudentManagement.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @Slf4j
 public class UserServiceImpl implements UserService {
@@ -38,5 +40,15 @@ public class UserServiceImpl implements UserService {
         }catch(Exception e){
             throw new RuntimeException(e.getMessage());
         }
+    }
+
+    @Override
+    public UserDTO getUserDetails(String username, String password) {
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+        if(optionalUser.isEmpty()){
+            throw new RuntimeException("Can't find user " + username);
+        }
+        User user = optionalUser.get();
+        return new UserDTO(user.getId(), user.getUsername(), user.getPassword(), user.getRole());
     }
 }
